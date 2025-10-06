@@ -1,0 +1,133 @@
+pwd -->> present working directory
+
+ls -->> list out the files in a particular directory
+ls -l -->> list out the files info( type, references time and date of modify)
+ls -l directory_name -->> list down the info of the particular directory
+ls -R directory_name --->> list down all the subdirectries and files inside it
+ls -t directory_name -->> list out which is last modified first
+ls -lt directory_name -->> this will list out the time when it gets last modified(combined l and t)
+ls -la directory_name -->> to list out all files alongwith hidden files
+ls -lRa directory_name -->> this will list out all the subdirectries and all the files and hidden files inside it (combined R--> recurrsively )
+ls -lr directory_name -->> gives reverse order of when it gets modified
+ls -s directory_name -->> all the things with size with it
+ls -lR | grep .json -->> this recurrsively gives me all the files with .json in it 
+ls *.js --->> list out all the files with .js for a particular directory
+ls wee* -->> if looking for zoo something directory
+ls .. -->> gives me directories in my parent directory
+
+cd -->>> change directory
+cd directory_name -->> we can go to that directory
+cd .. -->> to hop back into the previous directory
+cd ../.. -->> this will go multiple hops back
+
+touch --->> To create a new file
+cat -->> to display the data inside it but not this only we can do with it
+touch filename --->> this creates a file named filename
+cat filename -->> we can see the content of the file
+cat > filename --->> if we want to re-write the content and erase the before one in the already existing file (ctrl+D to exit)
+cat >> filename --->> this is to append data in that file
+
+mkdir directory_name -->> to create a new directory
+mkdir directory_name && cd directory_name --->> this command used to do two tasks simultaneosly using && operator
+mkdir -p directory_name/inside_directory  -->> first make the parent directory and make directories recurrsively inside a particular directory
+
+mv current_filename renamed  --->> this renames the file
+mv filename destiny  -->> move a file to a different location
+mv filename destinywithdifferentfilename --->> it will move it to different location as well change the file name to diff filename
+
+cp -->> copy files or folder to destination folder  
+cp -r copy_folder destination_folder --->> copy files recurrsively to the destination hence ended up copying all the files
+
+rm filname -->> remove the file
+rmdir directory_name -->> to remove a complete folder
+
+There are three types of permissions: Read Write and Execute(r w x)--> this file permissions can be changed(three portions)
+chmod -->> this changes file permissions(modify the read, write, and execute permissions of a file)
+
+**Just remember to add -R to the command since to call recurrsively the files inside the folder**
+
+Use letters (u, g, o, a) and symbols (+, -, =). + --> to add -  --> to remove = --> only that permission 
+
+chmod u+x script.sh     # Add execute permission for user
+chmod g-w file.txt      # Remove write permission for group
+chmod o=r file.txt      # Give read-only permission to others
+chmod a+x run.sh        # Everyone can execute the file
+
+using nos:
+
+chmod 764 A5.circ -->> (4+2+1)(4-changes-6)(4)-->> this means for first and third part(all remains same) and second(only write added to it)
+Examples:
+| Entity | Description     |
+| ------ | --------------- |
+| **u**  | user (owner)    |
+| **g**  | group           |
+| **o**  | others          |
+| **a**  | all (u + g + o) |
+
+| Permission | Symbol | Value |
+| ---------- | ------ | ----- |
+| Read       | r      | 4     |
+| Write      | w      | 2     |
+| Execute    | x      | 1     |
+
+
+echo 'hello world' --->> to print the hello world on terminal
+echo $PATH -->> to print the path ur currently now
+
+head filename -->> gives me starting few lines of file 
+tail filename -->> gives me last lines of file 
+head -20 filename -->> gives me starting 20 lines of file
+tail -220 filename -->> gives me last 20 lines of file
+
+Pipe operator-->> command 1 | command 2 --> it just flows whatever output from c1 to c2
+tail -n +25 file_name| head -5 --->> command to print the range of lines
+
+wc filname -->> prints lines words and chars of file
+
+grep "5" --->> this is used to find wherever it is used in the whole file logs me that
+grep "5"| wc --->> how this happens
+grep "5"| wc -l -->> this logs how many occurences of it
+
+grep command in more detail: In general used with pipe commands
+
+grep -c "circuit" A5.circ -->> this logs the no of lines in which "ciruit" has occurred
+grep -h "circuit" A5.circ -->> this logs the lines in which "ciruit" has occurred(only the "circuit" only printed)
+grep -hi "circuit" A5.circ -->> this logs the lines in which "ciruit" has occurred and every line wherever occurred(Eg CirCuit will also be printed)
+grep -hir "circuit" .  --->> this prints all the occurences in a directory ignoring cases
+grep -hin "circuit" A5.circ --->> line nos where it has occurred with the line containing
+grep -hinw "circuit" A5.circ -->> this gives the actual occurences (swtichcircuit it doesn't include it)
+grep -o "circuit" A5.circ -->> only circuit will be printed
+grep -w "circuit" A5.circ --->> prints wherever it is present in a file
+
+history--->> prints all the commands that we have ran 
+
+**We can automate the commands using script in bash since it's like a language so let's do it
+
+[Lord@archlinux Pinkesh]$ vim newscript.sh
+[Lord@archlinux Pinkesh]$ cat newscript.sh
+#!/bin/bash
+echo "Hello World!"
+mkdir automated_dir
+cd automated_dir && touch newsript_file.txt
+[Lord@archlinux Pinkesh]$ bash newsript.sh
+bash: newsript.sh: No such file or directory
+[Lord@archlinux Pinkesh]$ bash newscript.sh
+Hello World!
+[Lord@archlinux Pinkesh]$ ls
+automated_dir  index.js  index.txt  newscript.sh
+[Lord@archlinux Pinkesh]$ cd automated_dir/
+[Lord@archlinux automated_dir]$ ls
+newsript_file.txt
+[Lord@archlinux automated_dir]$ ls -lt
+total 0
+-rw-r--r-- 1 Lord Lord 0 Oct  5 04:11 newsript_file.txt
+[Lord@archlinux automated_dir]$ 
+
+Advanced Grep Commands:-
+
+grep -v "INFO" log.txt --->> prints all the info and wouldn't omit any information unlike without it
+grep -A "INFO" log.txt -->> lines after the occurance of INFO 
+grep -B "INFO" log.txt -->> lines before the occurrance of INFO
+grep -c "INFO" log.txt  -->> for everthing after and before
+
+we hv something called sed which provides almost similar functionalities like grep but it also helps us to replace the specific phrases

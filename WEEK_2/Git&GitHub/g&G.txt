@@ -1,0 +1,70 @@
+Git--->> free and opensource version control system.also Super fast, Scalable, Cheap branching and merging
+
+Version Control System:
+*A system that keeps track of our files or projects
+** It allows u to revert selected files to previous state, revert the entire project to previous state, compare 
+changes over time, see who last modified something so that we can know what might be causing a problem, or what
+is the issue, who made it, and when with the details
+
+2 types fo VCS: centralised and distributed
+
+Centralised(Subversion and Team foundation server): helps u backup, track and synchronise files but
+the problem is if main trunk is gone then no one is gonna contribute.
+
+Distributed(Git and Mercurial):Each user will have the complete project (if he checkout from main)-->> can be 
+restored from any of these-->> also doesn't need network connection to make any changes u can make them locally 
+and only required when pushed back to main
+
+Github: It's a web based hosting service where u can see all ur git repos
+** U can use Git without Github but not Github without Git
+
+Github: 1. Used for hosting git repos and cloud based and provides web interface to check file changes
+Git: It's a version control Installed locally in ur computer and track changes made to the files
+
+Local Repo: 
+
+Every VCS tool provides a private workplace as the working copy. Developers make changes 
+in  their private workplace and after commit, these changes become a part of the repo. Git takes it 
+one step further by providing them a private copy of the whole copy of the whole repo. Users can perform
+many ops with this repo such as add file, remove file, rename file, move file, commit changes and many\
+more.
+
+Working Directory or Staging Area or Index:
+
+An intermediate area where commits can be the formatted and reviewed before completing the commit.
+
+push : send a change to another repo (may require permission)
+pull : grab a change from a repo
+
+Basic Workflow of Git:
+
+1.You modify a file from the working Directory
+2.You add these files to the staging area  -->> git add
+3.You perform commit operation that moves the files from the staging area. After push operation, it 
+stores the changes permanantly to the Git Repo -->> git commit
+
+Blobs: 
+
+Blob stands for Binary Large Object. Each version of a file is represented by blob. A blob holds the file data and but doesn't
+contain any metadata about the file. It is binary file, and a Git database,it is names as SHA1 hash of that file. In Git, files
+are not addressed by names. Everything is content addressed.
+
+Trees:
+
+Tree is an object, which represents a Directory. It holds blobs as well as other sub-directories. A tree is a binary file that 
+stores references to blobs and trees which are also named as SHA1 hash of the tree object.
+
+Commits:
+
+* Commit holds the current state of the repo. A commit is also named by SHA1 hash.
+** Commit obj = a node of the linked list
+*** Every commit object has a pointer to the parent commit.
+**** From the given commit, you can traverse back by looking at the parent pointer to view the history of the commit.
+***** If the commit has multiple parent commits, then that particular commit has been created by merging two branches
+
+Git Commands: 
+Clone: bring a repo hosted somewhere like Github into a folder or ur local machine
+Add: Track ur files and changes in Git
+Commit: Save Your files in git
+Push: Upload ur commits to a git repom like Github
+Pull: Download changes from a remote repo to ur local repo
