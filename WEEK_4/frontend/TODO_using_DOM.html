@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO using DOM Manipulation</title>
+</head>
+<body>
+    <div>
+        <input id="title" type="text" placeholder="title"> </input><br></br>
+        <input id="description" type="text" placeholder="description"> </input><br></br>
+        <button onclick="addTODO()">Add TODO</button><br></br>
+        <div id="container"></div>
+    </div>
+</body>
+<script>
+    let globalId = 1;
+    //Second Way:
+    function markAsDone(todoId) {
+       const parent = document.getElementById(todoId);
+       parent.children[2].innerHTML = "Done!"
+    }
+
+    function createChild(title, description, id) {
+        const child = document.createElement("div");
+        const firstGrandChild = document.createElement("div");
+        firstGrandChild.innerHTML = title;
+        const secondGrandChild = document.createElement("div");
+        secondGrandChild.innerHTML = description;
+        const thirdGrandChild = document.createElement("button");
+        thirdGrandChild.innerHTML = "Mark as done";
+        thirdGrandChild.setAttribute("onclick", `markAsDone(${id})`);
+        child.appendChild(firstGrandChild);
+        child.appendChild(secondGrandChild);
+        child.appendChild(thirdGrandChild);
+        child.setAttribute("id","child-" + id);
+        return child;
+    }
+
+    function addTODO() {
+         const title = document.getElementById("title").value;
+         const description = document.getElementById("description").value;
+        //  console.log(title);
+        //  console.log(description);
+
+        // One Way:
+
+        // const original = document.getElementById("container").innerHTML;
+        // document.getElementById("container").innerHTML = original + `
+        // <div>
+        //     <div>${title}</div>
+        //     <div>${description}</div>
+        //     <button>Mark As Done</button>
+        // </div>
+        // `;
+
+        // Other Way:
+        // document.createElement()
+
+        // first Way:
+        // const outerDiv = document.createElement("div");
+        // const secondDiv = document.createElement("div");
+        // const button = document.createElement("button");
+
+        // outerDiv.innerHTML = title;
+        // secondDiv.innerHTML = description;
+        // button.textContent = "Mark As Done";
+        // document.getElementById("container").appendChild(outerDiv);
+        // document.getElementById("container").appendChild(secondDiv);
+        // document.getElementById("container").appendChild(button);
+        // button.addEventListener("click", function() {
+        //     button.textContent = "Done!";
+        // })
+
+        // Second Way:
+        const parent = document.getElementById("container");
+        parent.appendChild(createChild(title, description, globalId++));
+    }
+</script>
+</html> 

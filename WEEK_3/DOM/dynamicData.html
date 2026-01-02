@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Data</title>
+</head>
+<body>
+    <!-- <p id="demo"></p> -->
+    <!-- This simply pastes the Date in <p>  -->
+    <!-- <script>
+        document.getElementById("demo").innerHTML = "Date :  " + Date();
+    </script> -->
+    <p>Bla, Bla, Bla</p>
+    <!-- This writes directly in the HTML page and the placement of the <script> matters here. -->
+    <!--! Also remember that it's good to use write before document gets loaded and may overwrite -->
+    <script>
+        document.write(Date());
+    </script>
+
+    <p>Bla, Bla, Bla</p>
+</body>
+</html>

@@ -31,7 +31,7 @@ function syncSleep() {
 
 //Other async functions:FETCH AND  .readFile
 
-const fs = require("fs");
+const fs = require("fs");// exported fs module 
 //filesystem module
 
 fs.readFile("a.txt", "utf-8", function(err,data) {
@@ -49,7 +49,7 @@ for(let i=0 ; i < 1e7 ; ++i ) {
 
 console.log("Hi there 2") ;
 
-//On high level Call stack( In Synchronous this only) web APIs(mostly handled by the browser-like the setTimeout Async funtion )
+//On high level Call stack(In Synchronous this only) web APIs(mostly handled by the browser-like the setTimeout Async funtion )
 //  Callback Queue (after Web API call it is in Queue)and event loop--> check for is there something in the queue
 
 // Promises--> Syntactical sugar to make the code more readable
@@ -82,7 +82,7 @@ const fs = require('fs')
 //!my own async function --> here actually ur func doesn't go to the webapi's section but rather readFile will go eventually
 function pinkeshReadFile() {
     console.log("Inside my file")
-    // var p = new Promise(function(resolve) {
+    // var p = new Promise(function(resolve) { //here promise is a class 
     return new Promise(function(resolve) {
         console.log("inside Promise")
         fs.readFile("a.txt", "utf-8", function(err, data) {
@@ -100,8 +100,8 @@ function onDone(data) {
 
 // pinkeshReadFile().then(onDone);
 var t = pinkeshReadFile();
-console.log(a);//this shows that this func returns new promise
-a.then(onDone);
+console.log(t);//this shows that this func returns new promise
+t.then(onDone);
 
 //Now we have Promises which are of three types=> pending, resolved, rejected
 
@@ -127,7 +127,7 @@ let p = new Promise(function(resolve) {
 });
 console.log(p);
 
-//here we the promise that immediately resolved
+//here we have the promise that get immediately resolved
 let p = new Promise(function(resolve) {
       resolve("hi there");//-->place for the writer of the async function to do their magic(get ketchup) and call resolve at the end with the data
 });

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Methods</title>
+</head>
+<body>
+    <!-- <div id="first">Div one</div>
+    <p>Paragraph one</p>
+    <div>Div two</div>
+    <p>Paragraph two</p>
+    <div>Yet another div</div> -->
+    <!-- <script>
+        var firstDiv = document.getElementById("first");// Method to get an element from the document by its unique id attribute
+        divs  = document.getElementsByTagName("div");//By tag name
+    </script> -->
+    
+    <!--! Finding KTML elements by class name? -->
+    <!-- <h2>JS HTML DOM</h2>
+    <p>Finding HTML ELements by Class Name.</p>
+    <p class="intro">Hello World!</p>
+    <p class="intro">This example demonstrates the 
+    <b>getElementByClassName</b> method.</p>
+    <p id="demo"></p>
+
+    <script>
+        const x = document.getElementsByClassName("intro");
+        document.getElementById("demo").innerHTML = "The first paragraph (index 0) with class=intro is:" + x[0].innerHTML;
+    </script> -->
+
+    <!--! Finding HTML elements by selectors -->
+    <!-- selectors are applied to the entire document, not just the particular element on which querySelectorAll()
+    Returns a list containing one element object for each descendant node that matches at least one of the specified selectors -->
+    <h2>JS HTML DOM</h2>
+    <p>Finding HTML ELements by Query Selector.</p>
+    <p class="intro">Paragraph one</p>
+    <div>Div one</div>
+    <p class="subheading">Paragraph two</p>
+    <div>Yet another div</div>
+    <div id="myDIV" style="border:1px solid black; padding:8px;" >
+        <h2 class="example">A Heading </h2>
+        <p class="example">A paragraph.</p>
+        <p class="example">A paragraph.</p>
+    </div>
+    
+    <p id="demo"></p>
+    <script>
+        var paragraphs = document.querySelectorAll('p');
+        var paragraphs = document.querySelectorAll('p.intro');//-->> only the one which has intro class
+        paragraphs.forEach(paragraph => paragraph.style.backgroundColor = "red")
+
+        //can pass multiple selectors as well 
+        // const matches = myBox.querySelectorAll("p.intro, p.subheading");
+        const element = document.getElementById("myDIV");
+        const list = element.querySelectorAll(".example");
+        document.getElementById("demo").innerHTML = list.length;
+    </script>
+</body>
+</html>

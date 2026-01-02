@@ -39,7 +39,7 @@
 //? some code that follows HTTP Protocol and is able to communicate with clients(browsers/mobile apps...)
 //? Think of it to be the call app in ur phone which lets u communicate with ur friends.
 
-//* Create HTTP server locally need public IP to access it since it's not deployed yet but my friend on the same wifi can access it
+//* Create HTTP server locally need public IP to access  it since it's not deployed yet but my friend on the same wifi can access it
 
 //? HTTP Protocol : In the end, it's the client throwing some info at a server, Server doing something with that info, Server responding back with th final result.
 //? like functions( locally) but they do it on servers Like called Remote procedure calls(calling function of other's machine(heavy) and access)

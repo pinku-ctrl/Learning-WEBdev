@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React Using state/components</title>
+</head>
+<body>
+    <div id="buttonParent">
+    </div>
+    <script>
+        let state = {
+            count: 0
+        }
+
+        function onButtonPress() {
+            state.count++;
+            buttonComponentRerender()//-->> this part of code is in react and we don't have to write
+        }
+
+        //This piece of code also we don't have to write
+        function buttonComponentRerender() {
+            document.getElementById("buttonParent").innerHTML = "";
+            const component = buttonComponent(state.count);
+            console.log(component);
+            document.getElementById("buttonParent").appendChild(component);
+        }
+
+        function buttonComponent(count) {
+            const button = document.createElement("button");
+            button.innerHTML = `Counter ${count}`;
+            button.setAttribute("onclick", `onButtonPress()`);
+            return button;
+        }
+        //returns a button component
+        //<div onclick=" ">
+        //     Counter something  
+        //</div>
+        
+        //This piece of code also we don't have to write
+        buttonComponentRerender();//--> this re-render should atleast once called manually since we have an empty div buttonParent
+        
+    </script>
+</body>
+</html>

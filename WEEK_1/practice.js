@@ -1,0 +1,9 @@
+setTimeout(function() {
+    console.log("hi there");
+    setTimeout(function() {
+        console.log("Hey There");
+        setTimeout(function() {
+            console.log("Hey3 There");
+        }, 3000)
+    }, 2000)
+}, 1000)

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Other Elements</title>
+</head>
+<body>
+    <!--! anchors -->
+    <!-- <h2>Finding HTML Elements Using document.anchors</h2>
+
+    <a name="html">HTML Tutorial</a><br>
+    <a name="css">CSS Tutorial</a><br>
+    <a name="xml">XML Tutorial</a><br> -->
+
+    <!--! body -->
+    <!-- Document.documentElement returns the Element that is the root element of the doucment (for example, the <html> element for HTML documents) -->
+    <!-- But for any non-empty HTML document, documentElement will always be an <html> element. For any non-empty XML
+    document, documentElement will always be whatever element is the root element of the document. -->
+    <!-- <h2>JS HTML DOM</h2> -->
+    <!-- <p>Displaying document.body</p> -->
+    <!-- <p>Paragraph Text: Displaying document.documentElement</p> -->
+    <!-- <p id="demo"></p> -->
+    
+    <!-- !element.attribute = new value -->
+    <h2>JS HTML DOM example</h2>
+    <img id="image" src="img1.jpg" width="160" height="120">
+
+    <script>
+    //    document.getElementById("demo").innerHTML = 
+    //    "Number of anchors are: " + document.anchors.length;
+
+    //    document.getElementById("demo").innerHTML = document.body.innerHTML   
+    //    document.getElementById("demo").innerHTML = document.documentElement.innerHTML 
+          document.getElementById("image").src = "img2.png";
+    </script>
+    <p>The original image was a .jpg but it converts it to .png</p>
+</body>
+</html>

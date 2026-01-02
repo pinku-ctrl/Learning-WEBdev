@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Object</title>
+</head>
+<body>
+    <p>
+        Lets create a simple website to calculate the sum of the two numbers
+        This is a static website, clicking the button does nothing
+    </p>
+    <input oninput="debouncepopulateDiv2()" id="firstNo" type="text" placeholder="First Number"><br><br>
+    <input oninput="debouncepopulateDiv2()" id="secondNo" type="text" placeholder="Second Number"><br><br>
+    <!-- <button onclick="populateDiv2()">Calculate Sum</button><br><br> -->
+    
+    <div id="finalSum"></div>
+</body>
+<script>
+    // function populateDiv() {
+    //     // alert("hi");
+    //     // document**
+    //     const a = document.getElementById("firstNo").value;
+    //     const b = document.getElementById("secondNo").value;
+    //     // const element = document.getElementById("finalSum");
+    //     // console.log(element);
+    //     // element.innerHTML = parseInt(a) + parseInt(b);
+    //     //string => number
+    //     //fetch or axios
+    //      const res = fetch("http://localhost:3000/sum?a=" + a + "&b=" + b);
+    //      res.then(function(response) {
+    //         console.log(response);
+    //         response.text()
+    //             .then(function(ans) {
+    //                 // console.log(ans);
+    //                 document.getElementById("finalSum").innerHTML = ans;
+    //             })
+    //      })
+    // }
+    let timeout;
+    function debouncepopulateDiv2() {
+        //delay the call to populateDiv2 until i've not been called for 100ms
+        //and i've been called atleast once
+        //how do u cancel a clock?
+        //clearTimeout
+        // setTimeout(function() {
+        //     populateDiv2();
+        // },1000);
+        clearTimeout(timeout);
+        timeout = setTimeout(function() {
+            populateDiv2();
+        },1000);
+    }
+    async function populateDiv2() {
+        const a = document.getElementById("firstNo").value;
+        const b = document.getElementById("secondNo").value;
+
+        const response = await fetch("http://localhost:3000/sum?a=" + a + "&b=" + b);//-->> here in fetch u can put function as an another parameter to specify method(post or get)
+        const ans = await response.text();
+        document.getElementById("finalSum").innerHTML = ans;
+    }
+</script>
+</html>

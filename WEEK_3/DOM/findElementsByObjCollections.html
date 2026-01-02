@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM</title>
+</head>
+<body>
+    <h2>JS HTML DOM</h2>
+    <p>Finding HTML Elements using <b>document.forms</b></p>
+    <form id="frml" action="/action_page.php">
+        First name: <input type="text" name="fname"
+        value="Donald"><br>
+        Last name: <input type="text" name="lname" value="Duck"><br>
+        <input type="submit" value="Submit">
+    </form>
+    <p>There are the values of each element in the form:</p>
+
+    <p id="demo"></p>
+
+    <script>
+        //* All methods like querySelector and HTML object collections are not LIVE
+        const x = document.forms["frml"];
+        let text = "";
+        for(let i = 0; i < x.length; ++i) {
+            text += x.elements[i].value + "<br>";
+        }
+        document.getElementById("demo").innerHTML = text;
+    </script>
+</body>
+</html>

@@ -82,7 +82,7 @@ console.log(value);
 // callback functions
 
 function sum(num1,num2,fnToCall){
-    let result = num1 +num2;
+    let result = num1 + num2;
     // return result;
     //displayResult(result);
     fnToCall(result);

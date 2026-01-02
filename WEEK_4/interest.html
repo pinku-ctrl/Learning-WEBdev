@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Object</title>
+</head>
+<body>
+    <p>
+        Lets create a simple website to calculate the total and the interest
+        by clicking the button to calculate interest
+    </p>
+    <input id="principal" type="text" placeholder="Principal"><br><br>
+    <input id="rate" type="text" placeholder="Rate"><br><br>
+    <input id="time" type="text" placeholder="time"><br><br>
+    <button onclick="populateDiv2()">Calculate Interest</button><br><br>
+    <div id="finalObject"></div>
+</body>
+<script>
+    async function populateDiv2() {
+        const principal = document.getElementById("principal").value;
+        const rate = document.getElementById("rate").value;
+        const time = document.getElementById("time").value;
+
+        const response = await fetch("http://localhost:3000/interest?principal=" + principal + "&rate=" + rate + "&time=" + time);
+        const ans = await response.json();
+        document.getElementById("finalObject").innerHTML = "Total: " + ans.total  + "<br>" + "interest: " + ans.interest;
+    }
+</script>
+</html>
