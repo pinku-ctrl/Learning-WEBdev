@@ -25,7 +25,7 @@
 *Also in react the whole App render whenever the state change func called which leads to  rerender all it's children*
 
 ** How can we minimise the no of re-renders in app ??
-- first way is to *pushing the state down* --> this means wrap the state inside a function/component which returns the required rendered content to App 
+- first way is to *pushing the state down* --> this means wrap the state inside a function/component which returns the required rendered content to App which is usually the lowest common ancestor
 - better way is memo --> which let's u skip re-rendering whenevers props are unchanged.
 
 # Keys in react 

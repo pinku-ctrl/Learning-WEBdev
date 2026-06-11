@@ -43,7 +43,7 @@ document.getElementById(“btn").innerHTML = "Counter " + newCounter;
 //* Components
 //* Re-rendering
 
-//? State: -->> An object that represents the current state of the app 
+//? State: -->> An object(JS) that represents the current state of the app 
 //? It represents the dynamic things in ur app (things that change)
 //? For Eg, the value of the counter
 //? For a counter app, it looks like
@@ -70,7 +70,7 @@ document.getElementById(“btn").innerHTML = "Counter " + newCounter;
 //! A state change triggers a re-render
 //? A re-render represents the actual DOM being manipulated when the state changes
 
-//! Finally u usually have to define all ur components oncea And then all u have to do is update the state of ur app, React takes care of re-rendering ur app
+//! Finally u usually have to define all ur components once and then all u have to do is update the state of ur app, React takes care of re-rendering ur app
 
 //? Let's create a counter app using state/components
 
@@ -85,3 +85,5 @@ document.getElementById(“btn").innerHTML = "Counter " + newCounter;
 // }
 
 //? A jsx file is a JS file inside which u can write xml and JS both.
+//! npm run build-->> converts the react file to HTML/CSS/JS which can be seen in dist folder
+//? now do dist open . -->> dist serve

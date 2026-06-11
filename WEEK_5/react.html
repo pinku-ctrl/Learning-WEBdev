@@ -6,6 +6,7 @@
     <title>React Using state/components</title>
 </head>
 <body>
+    <!--! This is initially empty -->
     <div id="buttonParent">
     </div>
     <script>
@@ -28,7 +29,7 @@
 
         function buttonComponent(count) {
             const button = document.createElement("button");
-            button.innerHTML = `Counter ${count}`;
+            button.innerHTML = `Counter ${count}`;//In this way we can pass the variables as well
             button.setAttribute("onclick", `onButtonPress()`);
             return button;
         }

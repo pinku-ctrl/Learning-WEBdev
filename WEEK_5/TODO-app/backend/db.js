@@ -1,6 +1,6 @@
 const mongoose = require('mongoose')
 
-mongoose.connect("mongodb+srv://admin:pinkesh@cluster0.d4bccqw.mongodb.net/todo_app")
+mongoose.connect("mongodb+srv://pink:gulabi@cluster0.ofr98q0.mongodb.net/")
 
 const todoSchema = new mongoose.Schema({ title: String, description: String, completed: Boolean})
 

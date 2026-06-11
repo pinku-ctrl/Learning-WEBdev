@@ -8,7 +8,7 @@ import './App.css'
 //* It can be React.Fragment, div, or nothing also fine(<>) --> doesn't introduce any extra DOM element
 //? Also can do import {Fragment} from 'react' 
 
-//* Bad re-rendering
+//* Bad re-rendering -->> Dynamic websites requires to minimise re-renders as much as possible
 
 // function App() {
 //   const [title, setTitle] = useState("pinkesh")
@@ -29,11 +29,13 @@ import './App.css'
 // function Header({title}) {
 //   return <div>
 //      My name is {title}
+//      {console.log("re-render")}
+//      {/* this actually re-renders twice when the first title changes second one also changes */}
 //   </div>
 // }
 
 //* Optimised re-render one way:
-
+//* Pushing the state down
 // function App() {
 //   return ( 
 //     <>
@@ -65,11 +67,12 @@ import './App.css'
 //   </div>
 // }
 
-//* Most better way: useMemo --> which let's u skip re-rendering whenevers props are unchanged.
+//* Most better way: useMemo --> which let's u skip re-rendering whenevers props are unchanged. but still the parent re-renders
 
 // function App() {
 //   const [title, setTitle] = useState("pinkesh")
 //   return ( 
+          //* re-renders happen even with this <> but not with <div> parent 
 //        <>
 //         <button onClick={updateTitle}>click me to change the title</button>
 //         <Header title={title}></Header>
@@ -85,7 +88,7 @@ import './App.css'
 //   }
 
 // }
-
+// //* This lets u memoise the required function
 // const Header = memo(function Header({title}) {
 //   return <div>
 //      My name is {title}
@@ -121,8 +124,8 @@ import './App.css'
 //   function addTodo() {
 //     setTodos([...todos,{
 //       id: counter++,  
-//       title: "Go to room",
-//       description: "Before 8 pm"
+//       title: Math.random(),
+//       description: Math.random()
 //     }])
 //   }
 // }
@@ -142,68 +145,99 @@ import './App.css'
 
 //* Wrapper Components
 
+//* one way to do it
+
 // function App() {
 //   return <div>
-//     {/* <CardWrapper TextComponent= {<TextComponent />}/> */}
-//     <CardWrapper>
-//        <TextComponent/>
-//        <div>
-//           Ram
-//        </div>
-//     </CardWrapper>
+//     <CardWrapper innerComponent = {<TextComponent/>} />
+//     <CardWrapper innerComponent= {<TextComponent2/>} />
 //   </div>
 // }
 
-// function TextComponent() {
-//   return <div>
-//     hi! there
-//   </div>
+// function CardWrapper({innerComponent}) {
+//     return <div style = {{border: "2px solid black", padding: 20}}>
+//       {innerComponent}
+//     </div>
 // }
+
+// function TextComponent() {
+//     return <div>
+//       hi there!
+//     </div>
+// }
+
+// function TextComponent2() {
+//     return <div>
+//       hi there2!
+//     </div>
+// }
+
+//* real wrapper and clear way
+function App() {
+  return <div>
+    {/* <CardWrapper TextComponent= {<TextComponent />}/> */}
+    <CardWrapper>
+       <TextComponent/>
+       <div>
+          Ram
+       </div>
+    </CardWrapper>
+    <CardWrapper>
+      hi there two
+    </CardWrapper>
+  </div>
+}
+
+function TextComponent() {
+  return <div>
+    hi! there
+  </div>
+}
 // function CardWrapper({TextComponent}) {
 //    return <div style={{border:"2px solid black"}}>
 //     {TextComponent}
 //    </div>
 // }
 
-// function CardWrapper({children}) {
-//    return <div style={{border:"2px solid black", padding: "20px"}}>
-//     {children}
-//    </div>
-// }
+function CardWrapper({children}) {
+   return <div style={{border:"2px solid black", padding: "20px", margin: "10px"}}>
+    {children}
+   </div>
+}
 
 //* People Info/data
 
-function App() {
-  const [datas, setData] = useState([])
+// function App() {
+//   const [datas, setData] = useState([])
 
-  useEffect(() => {
-    setInterval(function(){
-    fetch("https://fakerapi.it/api/v1/persons")
-     .then(async function(res) {
-        const json = await res.json();
-        setData(json.data)
-     })
-  } ,10000)
-  }, [])
+//   useEffect(() => {
+//     setInterval(function(){
+//     fetch("https://fakerapi.it/api/v1/persons")
+//      .then(async function(res) {
+//         const json = await res.json();
+//         setData(json.data)
+//      })
+//   } ,10000)
+//   }, [])
 
-  return ( 
-       <>
-        {datas.map(function(data) { 
-          return <Person key ={data.id} firstName={data.firstname} lastName={data.lastname}></Person>
-        })}
-       </>
-  )
-}
+//   return ( 
+//        <>
+//         {datas.map(function(data) { 
+//           return <Person key ={data.id} firstName={data.firstname} lastName={data.lastname}></Person>
+//         })}
+//        </>
+//   )
+// }
 
-function Person({id, firstName, lastName}) {
-  return <div>
-     <h2>
-       {id}
-     </h2>
+// function Person({id, firstName, lastName}) {
+//   return <div>
+//      <h2>
+//        {id}
+//      </h2>
 
-     <h3>
-       {firstName} {lastName}
-     </h3>
-  </div>
-}
+//      <h3>
+//        {firstName} {lastName}
+//      </h3>
+//   </div>
+// }
 export default App
